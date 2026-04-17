@@ -2,59 +2,26 @@ import { Server, Monitor, Wifi, HardDrive, Activity, Network } from "lucide-reac
 import Image from "next/image";
 
 export function SystemTopology() {
-  const topologyDiagrams = [
+  const architectures = [
     {
-      title: "Endoscope PACS Topology",
+      title: "Endoscope PACS Configuration",
       image: "/Slide11.jpg",
-      description: "Video capturing and filing system for endoscopic procedures",
+      description: "Specialized setup for endoscopy with frame grabbing and filing system",
     },
     {
-      title: "CR/X-Ray PACS Topology",
+      title: "CR/X-Ray PACS Configuration",
       image: "/Slide12.jpg",
-      description: "DICOM-ready imaging with CR station integration",
+      description: "Digital radiography integration with CR station and DICOM workflow",
     },
     {
-      title: "Comprehensive PACS Architecture",
+      title: "Multi-Equipment PACS Integration",
       image: "/Slide13.jpg",
-      description: "Complete system showing all equipment types and integrations",
+      description: "Versatile architecture supporting DICOM Ready, Report Engine, Filing System, and DICOM Camera",
     },
     {
-      title: "Advanced PACS Configuration",
+      title: "Advanced Worklist Configuration",
       image: "/Slide14.jpg",
-      description: "Worklist editor and multi-modality support",
-    },
-  ];
-
-  const components = [
-    {
-      icon: Server,
-      title: "PACS Server",
-      description: "Central DICOM server with worklist management",
-    },
-    {
-      icon: HardDrive,
-      title: "FS-Server",
-      description: "Filing system for non-DICOM equipment",
-    },
-    {
-      icon: Monitor,
-      title: "Doctor Workstation",
-      description: "FS-EZViewer for image review and report generation",
-    },
-    {
-      icon: Activity,
-      title: "DICOM Ready Devices",
-      description: "Ultrasound, CR, DR, CT, MRI integration",
-    },
-    {
-      icon: Wifi,
-      title: "DICOM Camera",
-      description: "Wireless image capture and transmission",
-    },
-    {
-      icon: Network,
-      title: "HIS Integration",
-      description: "Seamless connection with hospital information systems",
+      description: "Enhanced setup with Worklist Editor for patient management and workflow optimization",
     },
   ];
 
@@ -66,121 +33,77 @@ export function SystemTopology() {
             System Architecture
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Flexible PACS topology supporting multiple equipment types and workflows
+            Flexible PACS topologies designed for various clinic scenarios and equipment configurations
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-          {topologyDiagrams.map((diagram, index) => (
-            <div key={index} className="bg-white rounded-xl border-2 border-border overflow-hidden hover:border-primary transition-colors">
-              <div className="relative aspect-[4/3] bg-muted">
+          {architectures.map((arch, index) => (
+            <div key={index} className="bg-card rounded-xl overflow-hidden border-2 border-border hover:border-primary transition-colors">
+              <div className="relative aspect-video bg-muted">
                 <Image
-                  src={diagram.image}
-                  alt={diagram.title}
+                  src={arch.image}
+                  alt={arch.title}
                   fill
-                  className="object-contain p-4"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain"
                 />
               </div>
               <div className="p-6">
-                <h3 className="font-heading font-semibold text-xl mb-2">{diagram.title}</h3>
-                <p className="text-muted-foreground">{diagram.description}</p>
+                <h3 className="font-heading font-semibold text-xl mb-2">{arch.title}</h3>
+                <p className="text-muted-foreground">{arch.description}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="bg-gradient-to-br from-muted to-background rounded-2xl p-8 md:p-12">
+        <div className="bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5 rounded-2xl p-8 md:p-12 border-2 border-primary/20">
           <h3 className="font-heading font-bold text-2xl md:text-3xl text-center mb-8">
-            System Components
+            Comprehensive PACS Architecture
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {components.map((component, index) => {
-              const Icon = component.icon;
-              return (
-                <div key={index} className="flex gap-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-semibold text-lg mb-1">{component.title}</h4>
-                    <p className="text-sm text-muted-foreground">{component.description}</p>
-                  </div>
-                </div>
-              );
-            })}
+          
+          <div className="relative w-full max-w-5xl mx-auto bg-white rounded-xl overflow-hidden shadow-lg">
+            <Image
+              src="/3._FS-SR_Workstation_partner_page-0028.jpg"
+              alt="FS-SR Workstation - Comprehensive PACS Architecture"
+              width={1920}
+              height={1080}
+              className="w-full h-auto"
+            />
           </div>
 
-          <div className="mt-8 pt-8 border-t border-border">
-            <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
-              <div>
-                <div className="text-3xl font-heading font-bold text-primary mb-1">1 Day</div>
-                <div className="text-sm text-muted-foreground">Installation</div>
-              </div>
-              <div className="hidden md:block h-12 w-px bg-border"></div>
-              <div>
-                <div className="text-3xl font-heading font-bold text-primary mb-1">1 Day</div>
-                <div className="text-sm text-muted-foreground">Follow-up Training</div>
-              </div>
-              <div className="hidden md:block h-12 w-px bg-border"></div>
-              <div>
-                <div className="text-3xl font-heading font-bold text-primary mb-1">100%</div>
-                <div className="text-sm text-muted-foreground">Integration Success</div>
-              </div>
-            </div>
+          <div className="mt-8 text-center">
+            <p className="text-lg text-muted-foreground mb-4">
+              Complete end-to-end PACS solution with FS-SR Workstation for structured reporting and medical imaging workflow
+            </p>
           </div>
         </div>
 
-        <div className="mt-12 bg-white border-2 border-border rounded-xl p-8">
-          <h3 className="font-heading font-semibold text-xl mb-4">Key Features</h3>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">Multiple doctors can work simultaneously</span>
+        <div className="mt-16 bg-card rounded-xl p-8 border-2 border-border">
+          <h3 className="font-heading font-semibold text-xl mb-6 text-center">Key Features</h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            <li className="flex items-start gap-3">
+              <Server className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+              <span>Eligible for multiple doctors to work simultaneously</span>
             </li>
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">Doctor's room and exam room isolation</span>
+            <li className="flex items-start gap-3">
+              <Monitor className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+              <span>Doctor's room and Exam room won't interfere with each other</span>
             </li>
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">HIS ordering process support</span>
+            <li className="flex items-start gap-3">
+              <Network className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+              <span>Support HIS ordering process, equipment can query/retrieve patient worklist</span>
             </li>
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">Equipment query and retrieve patient worklist</span>
+            <li className="flex items-start gap-3">
+              <Activity className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+              <span>Specifically support Ultrasound SR for reporting, and Endoscope frame image capturing</span>
             </li>
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">Ultrasound SR support for reporting</span>
+            <li className="flex items-start gap-3">
+              <HardDrive className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+              <span>All doctors' room can view images and generating patient report</span>
             </li>
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">Endoscope frame image capturing</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">All doctor workstations can view images</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <div className="h-2 w-2 rounded-full bg-primary"></div>
-              </div>
-              <span className="text-muted-foreground">Integrated patient report generation</span>
+            <li className="flex items-start gap-3">
+              <Wifi className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+              <span>Wireless DICOM Camera support for mobile image capture</span>
             </li>
           </ul>
         </div>
