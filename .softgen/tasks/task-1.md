@@ -16,5 +16,5 @@ Setup the complete design system with medical-tech color palette and fonts. Crea
 - [x] Setup design system in globals.css with medical purple/blue palette
 - [x] Configure fonts in tailwind.config.ts (Work Sans + Inter)
 - [x] Create hero section with gradient background and main heading
-- [ ] Add hero subheading and key statistics
-- [ ] Create navigation component with logo and menu
+- [x] Add hero subheading and key statistics
+- [x] Create navigation component with logo and menu
