@@ -1,6 +1,7 @@
 import { SEO } from "@/components/SEO";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
+import { ClinicsShowcase } from "@/components/ClinicsShowcase";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
+        <ClinicsShowcase />
       </main>
     </>
   );

@@ -1,6 +1,6 @@
 ---
 title: Build clinic case studies showcase
-status: todo
+status: done
 priority: high
 type: feature
 tags: [case-studies, clinics]
@@ -22,8 +22,8 @@ Clinics to feature:
 7. Jong Shing Animal Hospital (VET)
 
 ## Checklist
-- [ ] Create ClinicCard component with specialty badges
-- [ ] Add equipment table display in each card
-- [ ] Include clinic website links and locations
-- [ ] Create responsive grid layout for all 7 clinics
-- [ ] Add medical specialty icons using Lucide
+- [x] Create ClinicCard component with specialty badges
+- [x] Add equipment table display in each card
+- [x] Include clinic website links and locations
+- [x] Create responsive grid layout for all 7 clinics
+- [x] Add medical specialty icons using Lucide
