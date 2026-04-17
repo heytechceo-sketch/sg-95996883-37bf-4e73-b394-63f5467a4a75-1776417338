@@ -9,7 +9,8 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Hospital className="h-8 w-8 text-primary" />
-              <span className="font-heading font-bold text-xl">EWeb Medical</span>
+              <span className="font-heading font-bold text-xl">Hey 
+Medical</span>
             </div>
             <p className="text-sm text-white/70">
               Leading PACS solutions provider for clinics and small hospitals across Taiwan. Trusted by healthcare professionals since 2000.
@@ -90,6 +91,5 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
 }
