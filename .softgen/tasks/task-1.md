@@ -1,6 +1,6 @@
 ---
 title: Create hero section and design system
-status: in_progress
+status: done
 priority: urgent
 type: feature
 tags: [design-system, hero]
