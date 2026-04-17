@@ -8,7 +8,7 @@ export function Navigation() {
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2">
             <Hospital className="h-8 w-8 text-primary" />
-            <span className="font-heading font-bold text-xl text-foreground">Heytech Medical</span>
+            <span className="font-heading font-bold text-xl text-foreground">MxPACS</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="#clinics" className="text-sm font-medium hover:text-primary transition-colors">
@@ -26,6 +26,6 @@ export function Navigation() {
           </div>
         </div>
       </div>
-    </nav>
-  );
+    </nav>);
+
 }
