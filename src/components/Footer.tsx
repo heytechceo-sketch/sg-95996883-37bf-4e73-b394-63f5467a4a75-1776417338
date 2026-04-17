@@ -66,8 +66,8 @@ export function Footer() {
 
         <div className="border-t border-white/20 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-white/60 text-sm">
-              © 2026 Heytech Medical. All rights reserved.
+            <p className="text-white/60 text-sm">© 2026 Heytech. All rights reserved.
+
             </p>
             <div className="flex gap-6">
               <Link href="#" className="text-white/60 hover:text-primary text-sm transition-colors">
