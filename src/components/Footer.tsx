@@ -3,93 +3,83 @@ import { Hospital, Mail, MapPin, Phone } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-foreground text-white py-16">
-      <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
+    <footer id="contact" className="bg-foreground text-white">
+      <div className="container py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="md:col-span-2">
+            <Link href="/" className="flex items-center gap-2 mb-4">
               <Hospital className="h-8 w-8 text-primary" />
-              <span className="font-heading font-bold text-xl">Hey 
-Medical</span>
-            </div>
-            <p className="text-sm text-white/70">
-              Leading PACS solutions provider for clinics and small hospitals across Taiwan. Trusted by healthcare professionals since 2000.
+              <span className="font-heading font-bold text-xl">Heytech Medical</span>
+            </Link>
+            <p className="text-white/80 mb-6 max-w-md">
+              Leading provider of PACS solutions for clinics and small hospitals across Taiwan. 
+              Proven deployments in O&G, IVF, Internal Medicine, ENT, Rehabilitation, and Veterinary practices.
             </p>
+            <div className="flex flex-col gap-3">
+              <a href="mailto:info@heytech-medical.com" className="flex items-center gap-2 text-white/80 hover:text-primary transition-colors">
+                <Mail className="h-4 w-4" />
+                info@heytech-medical.com
+              </a>
+              <a href="tel:+886-2-xxxx-xxxx" className="flex items-center gap-2 text-white/80 hover:text-primary transition-colors">
+                <Phone className="h-4 w-4" />
+                +886-2-xxxx-xxxx
+              </a>
+              <div className="flex items-center gap-2 text-white/80">
+                <MapPin className="h-4 w-4" />
+                Taiwan
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-4">
-            <h3 className="font-heading font-bold text-lg">Quick Links</h3>
+          <div>
+            <h3 className="font-heading font-semibold text-lg mb-4">Solutions</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#clinics" className="text-sm text-white/70 hover:text-white transition-colors">
+                <Link href="#clinics" className="text-white/80 hover:text-primary transition-colors">
                   Case Studies
                 </Link>
               </li>
               <li>
-                <Link href="#topology" className="text-sm text-white/70 hover:text-white transition-colors">
+                <Link href="#topology" className="text-white/80 hover:text-primary transition-colors">
                   System Architecture
                 </Link>
               </li>
               <li>
-                <Link href="#products" className="text-sm text-white/70 hover:text-white transition-colors">
-                  Products
-                </Link>
-              </li>
-              <li>
-                <Link href="#contact" className="text-sm text-white/70 hover:text-white transition-colors">
-                  Contact Us
+                <Link href="#products" className="text-white/80 hover:text-primary transition-colors">
+                  Product Line
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-4">
-            <h3 className="font-heading font-bold text-lg">Services</h3>
-            <ul className="space-y-2 text-sm text-white/70">
-              <li>PACS Implementation</li>
-              <li>HIS Integration</li>
-              <li>Equipment Connectivity</li>
-              <li>Report Engine Solutions</li>
-              <li>Technical Support</li>
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h3 className="font-heading font-bold text-lg">Contact Info</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3 text-sm text-white/70">
-                <MapPin className="h-5 w-5 shrink-0 text-primary" />
-                <span>Taiwan</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white/70">
-                <Mail className="h-5 w-5 shrink-0 text-primary" />
-                <a href="mailto:info@eweb-medical.com" className="hover:text-white transition-colors">
-                  info@eweb-medical.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white/70">
-                <Phone className="h-5 w-5 shrink-0 text-primary" />
-                <span>Contact via website</span>
-              </li>
+          <div>
+            <h3 className="font-heading font-semibold text-lg mb-4">Specialties</h3>
+            <ul className="space-y-2">
+              <li className="text-white/80">O&G / IVF</li>
+              <li className="text-white/80">Internal Medicine</li>
+              <li className="text-white/80">ENT</li>
+              <li className="text-white/80">Rehabilitation</li>
+              <li className="text-white/80">Veterinary</li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-white/50">
-              © {new Date().getFullYear()} EWeb Medical. All rights reserved.
+        <div className="border-t border-white/20 mt-8 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-white/60 text-sm">
+              © 2026 Heytech Medical. All rights reserved.
             </p>
-            <div className="flex items-center gap-6 text-sm text-white/50">
-              <Link href="#" className="hover:text-white transition-colors">
+            <div className="flex gap-6">
+              <Link href="#" className="text-white/60 hover:text-primary text-sm transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="#" className="hover:text-white transition-colors">
+              <Link href="#" className="text-white/60 hover:text-primary text-sm transition-colors">
                 Terms of Service
               </Link>
             </div>
           </div>
         </div>
       </div>
-    </footer>);
+    </footer>
+  );
 }

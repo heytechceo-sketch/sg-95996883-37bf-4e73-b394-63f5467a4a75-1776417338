@@ -1,149 +1,188 @@
 import { Server, Monitor, Wifi, HardDrive, Activity, Network } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import Image from "next/image";
 
 export function SystemTopology() {
+  const topologyDiagrams = [
+    {
+      title: "Endoscope PACS Topology",
+      image: "/Slide11.jpg",
+      description: "Video capturing and filing system for endoscopic procedures",
+    },
+    {
+      title: "CR/X-Ray PACS Topology",
+      image: "/Slide12.jpg",
+      description: "DICOM-ready imaging with CR station integration",
+    },
+    {
+      title: "Comprehensive PACS Architecture",
+      image: "/Slide13.jpg",
+      description: "Complete system showing all equipment types and integrations",
+    },
+    {
+      title: "Advanced PACS Configuration",
+      image: "/Slide14.jpg",
+      description: "Worklist editor and multi-modality support",
+    },
+  ];
+
+  const components = [
+    {
+      icon: Server,
+      title: "PACS Server",
+      description: "Central DICOM server with worklist management",
+    },
+    {
+      icon: HardDrive,
+      title: "FS-Server",
+      description: "Filing system for non-DICOM equipment",
+    },
+    {
+      icon: Monitor,
+      title: "Doctor Workstation",
+      description: "FS-EZViewer for image review and report generation",
+    },
+    {
+      icon: Activity,
+      title: "DICOM Ready Devices",
+      description: "Ultrasound, CR, DR, CT, MRI integration",
+    },
+    {
+      icon: Wifi,
+      title: "DICOM Camera",
+      description: "Wireless image capture and transmission",
+    },
+    {
+      icon: Network,
+      title: "HIS Integration",
+      description: "Seamless connection with hospital information systems",
+    },
+  ];
+
   return (
-    <section id="topology" className="py-24 bg-background">
+    <section id="topology" className="py-20 md:py-24">
       <div className="container">
-        <div className="max-w-4xl mx-auto text-center mb-16 space-y-4">
-          <h2 className="font-heading font-bold text-4xl md:text-5xl text-foreground">
-            GENERAL TOPOLOGY
+        <div className="text-center mb-12">
+          <h2 className="font-heading font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
+            System Architecture
           </h2>
-          <p className="text-xl text-muted-foreground">
-            Complete PACS architecture for clinics and small hospitals
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Flexible PACS topology supporting multiple equipment types and workflows
           </p>
-          <div className="inline-flex items-center gap-4 px-6 py-3 rounded-lg bg-accent/10 border border-accent/20 text-sm font-medium">
-            <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-accent" />
-              <span>Installation: 1 day</span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+          {topologyDiagrams.map((diagram, index) => (
+            <div key={index} className="bg-white rounded-xl border-2 border-border overflow-hidden hover:border-primary transition-colors">
+              <div className="relative aspect-[4/3] bg-muted">
+                <Image
+                  src={diagram.image}
+                  alt={diagram.title}
+                  fill
+                  className="object-contain p-4"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="font-heading font-semibold text-xl mb-2">{diagram.title}</h3>
+                <p className="text-muted-foreground">{diagram.description}</p>
+              </div>
             </div>
-            <div className="h-4 w-px bg-accent/30"></div>
-            <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-accent" />
-              <span>Follow up: 1 day</span>
+          ))}
+        </div>
+
+        <div className="bg-gradient-to-br from-muted to-background rounded-2xl p-8 md:p-12">
+          <h3 className="font-heading font-bold text-2xl md:text-3xl text-center mb-8">
+            System Components
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {components.map((component, index) => {
+              const Icon = component.icon;
+              return (
+                <div key={index} className="flex gap-4">
+                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-heading font-semibold text-lg mb-1">{component.title}</h4>
+                    <p className="text-sm text-muted-foreground">{component.description}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 pt-8 border-t border-border">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
+              <div>
+                <div className="text-3xl font-heading font-bold text-primary mb-1">1 Day</div>
+                <div className="text-sm text-muted-foreground">Installation</div>
+              </div>
+              <div className="hidden md:block h-12 w-px bg-border"></div>
+              <div>
+                <div className="text-3xl font-heading font-bold text-primary mb-1">1 Day</div>
+                <div className="text-sm text-muted-foreground">Follow-up Training</div>
+              </div>
+              <div className="hidden md:block h-12 w-px bg-border"></div>
+              <div>
+                <div className="text-3xl font-heading font-bold text-primary mb-1">100%</div>
+                <div className="text-sm text-muted-foreground">Integration Success</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="relative max-w-5xl mx-auto">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5 rounded-3xl blur-3xl"></div>
-          
-          <div className="relative bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 rounded-2xl p-8 md:p-12 border border-border/50 backdrop-blur-sm">
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <Card className="p-6 bg-background/50 backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Server className="h-5 w-5 text-primary" />
-                  </div>
-                  <h3 className="font-heading font-bold text-lg">HIS Server</h3>
-                </div>
-                <p className="text-sm text-muted-foreground">Hospital Information System integration</p>
-              </Card>
-
-              <Card className="p-6 bg-background/50 backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-10 w-10 rounded-lg bg-secondary/10 flex items-center justify-center">
-                    <HardDrive className="h-5 w-5 text-secondary" />
-                  </div>
-                  <h3 className="font-heading font-bold text-lg">PACS Server</h3>
-                </div>
-                <p className="text-sm text-muted-foreground">Central image archive and worklist management</p>
-              </Card>
-
-              <Card className="p-6 bg-background/50 backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center">
-                    <Monitor className="h-5 w-5 text-accent" />
-                  </div>
-                  <h3 className="font-heading font-bold text-lg">Workstation</h3>
-                </div>
-                <p className="text-sm text-muted-foreground">Image viewing and report generation</p>
-              </Card>
-            </div>
-
-            <div className="flex items-center justify-center mb-8">
-              <div className="h-1 w-full bg-gradient-to-r from-transparent via-border to-transparent"></div>
-              <Network className="h-8 w-8 text-primary mx-4 shrink-0" />
-              <div className="h-1 w-full bg-gradient-to-r from-border via-transparent to-transparent"></div>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-4 rounded-lg bg-background/50 backdrop-blur-sm border border-border/50 text-center">
-                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                  <Wifi className="h-4 w-4 text-primary" />
-                </div>
-                <p className="font-medium text-sm mb-1">DICOM Ready</p>
-                <p className="text-xs text-muted-foreground">US, CR, DR, CT, MRI</p>
+        <div className="mt-12 bg-white border-2 border-border rounded-xl p-8">
+          <h3 className="font-heading font-semibold text-xl mb-4">Key Features</h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
               </div>
-
-              <div className="p-4 rounded-lg bg-background/50 backdrop-blur-sm border border-border/50 text-center">
-                <div className="h-8 w-8 rounded-lg bg-secondary/10 flex items-center justify-center mx-auto mb-2">
-                  <Monitor className="h-4 w-4 text-secondary" />
-                </div>
-                <p className="font-medium text-sm mb-1">Report Engine</p>
-                <p className="text-xs text-muted-foreground">ECG, Lab reports</p>
+              <span className="text-muted-foreground">Multiple doctors can work simultaneously</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
               </div>
-
-              <div className="p-4 rounded-lg bg-background/50 backdrop-blur-sm border border-border/50 text-center">
-                <div className="h-8 w-8 rounded-lg bg-accent/10 flex items-center justify-center mx-auto mb-2">
-                  <Activity className="h-4 w-4 text-accent" />
-                </div>
-                <p className="font-medium text-sm mb-1">Filing System</p>
-                <p className="text-xs text-muted-foreground">Endoscope capture</p>
+              <span className="text-muted-foreground">Doctor's room and exam room isolation</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
               </div>
-
-              <div className="p-4 rounded-lg bg-background/50 backdrop-blur-sm border border-border/50 text-center">
-                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                  <Wifi className="h-4 w-4 text-primary" />
-                </div>
-                <p className="font-medium text-sm mb-1">DICOM Camera</p>
-                <p className="text-xs text-muted-foreground">Wireless capture</p>
+              <span className="text-muted-foreground">HIS ordering process support</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
               </div>
-            </div>
-
-            <div className="mt-8 p-6 rounded-xl bg-gradient-to-r from-primary/5 via-secondary/5 to-accent/5 border border-border/50">
-              <h4 className="font-heading font-bold text-lg mb-3">Key Features</h4>
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <li className="flex items-start gap-2 text-sm">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-primary text-xs">✓</span>
-                  </div>
-                  <span>Multiple doctors can work simultaneously</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-primary text-xs">✓</span>
-                  </div>
-                  <span>Doctor's room and exam room won't interfere</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-primary text-xs">✓</span>
-                  </div>
-                  <span>HIS ordering process support</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-primary text-xs">✓</span>
-                  </div>
-                  <span>Ultrasound SR for reporting</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-primary text-xs">✓</span>
-                  </div>
-                  <span>Endoscope frame image capturing</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm">
-                  <div className="h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-primary text-xs">✓</span>
-                  </div>
-                  <span>All doctors can view images and generate reports</span>
-                </li>
-              </ul>
-            </div>
-          </div>
+              <span className="text-muted-foreground">Equipment query and retrieve patient worklist</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
+              </div>
+              <span className="text-muted-foreground">Ultrasound SR support for reporting</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
+              </div>
+              <span className="text-muted-foreground">Endoscope frame image capturing</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
+              </div>
+              <span className="text-muted-foreground">All doctor workstations can view images</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="h-2 w-2 rounded-full bg-primary"></div>
+              </div>
+              <span className="text-muted-foreground">Integrated patient report generation</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
-# EWeb Medical PACS Solutions - Taiwan Clinics Showcase
+# Heytech Medical PACS Solutions - Taiwan Clinics Showcase
 
 ## Vision
-Professional showcase website for EWeb's PACS (Picture Archiving and Communication System) solutions deployed across clinics and small hospitals in Taiwan. Target audience: Healthcare decision-makers, clinic administrators, and medical IT professionals seeking proven PACS implementation examples.
+Professional showcase website for Heytech's PACS (Picture Archiving and Communication System) solutions deployed across clinics and small hospitals in Taiwan. Target audience: Healthcare decision-makers, clinic administrators, and medical IT professionals seeking proven PACS implementation examples.
 
 ## Design
 - **Primary**: 251 90% 48% (medical purple - trust & technology)
