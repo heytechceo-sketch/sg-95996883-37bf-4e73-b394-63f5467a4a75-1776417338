@@ -14,37 +14,14 @@ export function SystemTopology() {
       description: "Digital radiography integration with CR station and DICOM workflow",
     },
     {
-      title: "Multi-Equipment PACS Integration",
-      image: "/Slide13.jpg",
-      description: "Versatile architecture supporting DICOM Ready, Report Engine, Filing System, and DICOM Camera",
+      title: "FS-SR Workstation",
+      image: "/3._FS-SR_Workstation_partner_page-0028.jpg",
+      description: "Complete structured reporting workstation for medical imaging and diagnostic workflow",
     },
     {
       title: "Advanced Worklist Configuration",
       image: "/Slide14.jpg",
       description: "Enhanced setup with Worklist Editor for patient management and workflow optimization",
-    },
-  ];
-
-  const components = [
-    {
-      icon: Server,
-      title: "PACS Server",
-      description: "Central image storage and DICOM worklist management",
-    },
-    {
-      icon: Monitor,
-      title: "HIS Integration",
-      description: "Seamless connection with Hospital Information System",
-    },
-    {
-      icon: Activity,
-      title: "Modalities",
-      description: "Support for US, CR, DR, CT, MRI, and endoscopy equipment",
-    },
-    {
-      icon: Network,
-      title: "Workstations",
-      description: "FS-EZViewer for image review and report generation",
     },
   ];
 
@@ -84,34 +61,47 @@ export function SystemTopology() {
             Comprehensive PACS Architecture
           </h3>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            {components.map((comp, index) => {
-              const Icon = comp.icon;
-              return (
-                <div key={index} className="bg-white rounded-lg p-6 text-center">
-                  <div className="inline-flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 mb-4">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h4 className="font-heading font-semibold text-lg mb-2">{comp.title}</h4>
-                  <p className="text-sm text-muted-foreground">{comp.description}</p>
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="flex flex-col items-center text-center p-6 bg-white rounded-xl border-2 border-primary/20">
+              <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                <Server className="h-8 w-8 text-primary" />
+              </div>
+              <h4 className="font-heading font-semibold mb-2">HIS Integration</h4>
+              <p className="text-sm text-muted-foreground">Seamless hospital information system connection</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center p-6 bg-white rounded-xl border-2 border-primary/20">
+              <div className="h-16 w-16 rounded-full bg-secondary/10 flex items-center justify-center mb-4">
+                <HardDrive className="h-8 w-8 text-secondary" />
+              </div>
+              <h4 className="font-heading font-semibold mb-2">PACS Server</h4>
+              <p className="text-sm text-muted-foreground">Central image storage and distribution</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center p-6 bg-white rounded-xl border-2 border-primary/20">
+              <div className="h-16 w-16 rounded-full bg-accent/10 flex items-center justify-center mb-4">
+                <Monitor className="h-8 w-8 text-accent" />
+              </div>
+              <h4 className="font-heading font-semibold mb-2">Workstation</h4>
+              <p className="text-sm text-muted-foreground">FS-EZViewer for image review and reporting</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center p-6 bg-white rounded-xl border-2 border-primary/20">
+              <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                <Network className="h-8 w-8 text-primary" />
+              </div>
+              <h4 className="font-heading font-semibold mb-2">Medical Devices</h4>
+              <p className="text-sm text-muted-foreground">DICOM Ready equipment integration</p>
+            </div>
           </div>
 
-          <div className="bg-white rounded-xl p-6 mb-6">
-            <h4 className="font-heading font-semibold text-lg mb-4 text-center">Deployment Timeline</h4>
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
-              <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded-full bg-primary"></div>
-                <span className="font-semibold">Installation: 1 day</span>
-              </div>
-              <div className="hidden md:block text-muted-foreground">→</div>
-              <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded-full bg-secondary"></div>
-                <span className="font-semibold">Follow-up: 1 day</span>
-              </div>
-            </div>
+          <div className="mt-8 text-center">
+            <p className="text-lg text-muted-foreground mb-2">
+              <strong>Installation:</strong> 1 day | <strong>Follow-up:</strong> 1 day
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Complete deployment with training and support
+            </p>
           </div>
         </div>
 
