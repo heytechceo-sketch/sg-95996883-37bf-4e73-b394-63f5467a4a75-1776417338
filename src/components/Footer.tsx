@@ -9,7 +9,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Hospital className="h-8 w-8 text-primary" />
-              <span className="font-heading font-bold text-xl">Heytech Medical</span>
+              <span className="font-heading font-bold text-xl">MxPACS</span>
             </Link>
             <p className="text-white/80 mb-6 max-w-md">
               Leading provider of PACS solutions for clinics and small hospitals across Taiwan. 
@@ -80,6 +80,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 }
